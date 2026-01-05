@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - devsset ng©</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">devsset ng©</a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="upload.html"><i class="fas fa-upload"></i> Upload</a>
+                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                <a href="#" class="active"><i class="fas fa-shopping-cart"></i> Cart</a>
+            </div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <h1>Your Cart</h1>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will load here -->
+            <p class="empty-state">Your cart is empty. <a href="index.html">Browse assets</a></p>
+        </div>
+        
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Service Fee:</span>
+                <span id="fee">$0.00</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span id="total">$0.00</span>
+            </div>
+            
+            <h3>Select Payment Method</h3>
+            <div class="payment-select">
+                <select id="payment-method">
+                    <option value="paypal">PayPal</option>
+                    <option value="stripe">Credit/Debit Card (Stripe)</option>
+                    <option value="gtbank">GTBank Transfer (Nigeria)</option>
+                    <option value="zenith">Zenith Bank Transfer (Nigeria)</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-success" onclick="checkout()" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItems = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-state">Your cart is empty. <a href="index.html">Browse assets</a></p>';
+                updateTotals(0);
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.title}</h4>
+                        <p>${item.description}</p>
+                    </div>
+                    <div class="cart-item-price">
+                        <span>${item.price}</span>
+                        <button onclick="removeFromCart('${item.id}')" class="remove-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => {
+                const price = parseFloat(item.price.replace('$', '')) || 0;
+                return sum + price;
+            }, 0);
+            
+            updateTotals(total);
+        }
+        
+        function updateTotals(subtotal) {
+            const fee = subtotal * 0.10; // 10% service fee
+            const total = subtotal + fee;
+            
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('fee').textContent = `$${fee.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        function removeFromCart(itemId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== itemId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+        
+        function checkout() {
+            const method = document.getElementById('payment-method').value;
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            alert(`Proceeding to ${method.toUpperCase()} checkout...\n\nIn a real app, this would redirect to payment gateway.`);
+            
+            // Clear cart after checkout
+            localStorage.removeItem('cart');
+            loadCart();
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</body>
+</html>

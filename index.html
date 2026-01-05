@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>devsset ng© - Nigerian Game Asset Market</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Simple Analytics (Privacy-friendly) -->
+<script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+<noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt=""></noscript>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">devsset ng©</a>
+            <div class="nav-links">
+                <a href="#"><i class="fas fa-home"></i> Home</a>
+                <a href="upload.html"><i class="fas fa-upload"></i> Upload</a>
+                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            </div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Game Assets for Every Developer</h1>
+            <p>Sound effects, UI packs, sprites & more. Global quality, Nigerian accessibility.</p>
+            <!-- Replace existing search bar -->
+<div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search assets (jump sound, UI kit, character sprite...)" onkeyup="searchAssets()">
+    <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+</div>
+
+<!-- Add filter buttons -->
+<div class="filters">
+    <button class="filter-btn active" onclick="filterAssets('all')">All</button>
+    <button class="filter-btn" onclick="filterAssets('sound')">Sound</button>
+    <button class="filter-btn" onclick="filterAssets('2d')">2D</button>
+    <button class="filter-btn" onclick="filterAssets('3d')">3D</button>
+    <button class="filter-btn" onclick="filterAssets('ui')">UI</button>
+    <select id="sort-select" onchange="sortAssets()">
+        <option value="newest">Newest</option>
+        <option value="popular">Most Popular</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+    </select>
+</div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Display -->
+    <section class="payment-methods">
+        <h2>Payment Options</h2>
+        <div class="payment-icons">
+            <div class="payment-icon"><i class="fab fa-paypal"></i> PayPal</div>
+            <div class="payment-icon"><i class="fab fa-stripe"></i> Stripe</div>
+            <div class="payment-icon"><i class="fas fa-university"></i> GTBank</div>
+            <div class="payment-icon"><i class="fas fa-university"></i> Zenith</div>
+            <div class="payment-icon"><i class="fas fa-university"></i> Access</div>
+        </div>
+    </section>
+
+    <!-- Asset Categories -->
+    <section class="categories">
+        <h2>Browse Categories</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <i class="fas fa-volume-up"></i>
+                <h3>Sound Effects</h3>
+                <p>Jump sounds, UI feedback, ambient</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-image"></i>
+                <h3>2D Sprites</h3>
+                <p>Characters, tiles, environment</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-cube"></i>
+                <h3>3D Models</h3>
+                <p>Low-poly assets, characters</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-palette"></i>
+                <h3>UI Kits</h3>
+                <p>Buttons, menus, HUD elements</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Assets -->
+    <section class="featured-assets">
+        <h2>Featured Assets</h2>
+        <div class="asset-grid">
+            <!-- Asset cards will be loaded via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>devsset ng© - Global assets, Nigerian accessibility</p>
+        <p>All assets are original and accessible worldwide</p>
+        <div class="footer-links">
+            <a href="#">Terms</a> | 
+            <a href="#">Privacy</a> | 
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

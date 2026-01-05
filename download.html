@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Asset - devsset ng©</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">devsset ng©</a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+            </div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="download-page">
+        <div class="spinner" id="loading-spinner"></div>
+        
+        <div id="download-content" style="display: none;">
+            <h1 id="asset-title">Your Asset</h1>
+            <p id="asset-description">Download your purchased asset</p>
+            
+            <div class="asset-preview">
+                <i class="fas fa-file-archive" style="font-size: 4rem; color: #3b82f6;"></i>
+            </div>
+            
+            <a href="#" class="download-btn" id="download-link" onclick="downloadAsset()">
+                <i class="fas fa-download"></i> Download Now
+            </a>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Instructions</h3>
+                <ol>
+                    <li>Click the download button above</li>
+                    <li>Extract the ZIP file</li>
+                    <li>Read the included README file</li>
+                    <li>Use in your game project</li>
+                </ol>
+            </div>
+            
+            <div class="license">
+                <h3><i class="fas fa-scale-balanced"></i> License</h3>
+                <p>This asset is licensed for personal and commercial use in games. You may not redistribute or resell the asset.</p>
+            </div>
+        </div>
+        
+        <div id="error-message" style="display: none;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ef4444;"></i>
+            <h2>Download Error</h2>
+            <p>This asset is not available or your purchase has expired.</p>
+            <a href="index.html" class="btn">Browse More Assets</a>
+        </div>
+    </div>
+
+    <script>
+        // Simulate purchase verification and download
+        setTimeout(() => {
+            document.getElementById('loading-spinner').style.display = 'none';
+            document.getElementById('download-content').style.display = 'block';
+            
+            // Get asset from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const assetId = urlParams.get('id');
+            
+            if (assetId) {
+                const allAssets = JSON.parse(localStorage.getItem('allAssets')) || [];
+                const asset = allAssets.find(a => a.id == assetId);
+                
+                if (asset) {
+                    document.getElementById('asset-title').textContent = asset.title;
+                    document.getElementById('asset-description').textContent = asset.description;
+                }
+            }
+        }, 1500);
+        
+        function downloadAsset() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const assetId = urlParams.get('id');
+            
+            if (assetId && typeof assetManager !== 'undefined') {
+                assetManager.downloadAsset(assetId);
+            } else {
+                // Fallback: Create a dummy download
+                const dummyContent = "This is a sample asset file. In a real app, this would be your purchased asset.";
+                const blob = new Blob([dummyContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'asset-sample.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            
+            alert('Thank you for your purchase! You can download again anytime from your profile.');
+        }
+    </script>
+    <script src="upload-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
